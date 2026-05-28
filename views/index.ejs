@@ -1,0 +1,83 @@
+<%- include("partials/layoutTop") %>
+
+<div class="page-header">
+  <div>
+    <h1>Students</h1>
+    <p>
+      Browse student records.
+      <span class="auth-hidden"><a href="/auth/login">Login</a> to add, edit or delete.</span>
+    </p>
+  </div>
+  <a href="/students/add" class="btn btn-primary auth-only">+ Add Student</a>
+</div>
+
+<% if (message) { %>
+  <div class="alert alert-success border-0 shadow-sm mb-3" style="border-radius:10px;">
+    <%= message %>
+  </div>
+<% } %>
+
+<div class="card border-0">
+  <div class="card-body p-4">
+    <form action="/students" method="GET" class="row g-2 mb-4">
+      <div class="col-md-10">
+        <input
+          type="text"
+          name="search"
+          class="form-control"
+          placeholder="Search by name, roll number, course, email or city..."
+          value="<%= search %>"
+        />
+      </div>
+      <div class="col-md-2 d-grid">
+        <button type="submit" class="btn btn-outline-primary">Search</button>
+      </div>
+    </form>
+
+    <div class="table-responsive">
+      <table class="table table-hover">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Roll No</th>
+            <th>Course</th>
+            <th>Age</th>
+            <th>Email</th>
+            <th>City</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (students.length === 0) { %>
+            <tr>
+              <td colspan="7" class="text-center text-muted py-5">No students found.</td>
+            </tr>
+          <% } %>
+
+          <% students.forEach((student) => { %>
+            <tr>
+              <td class="fw-medium"><%= student.name %></td>
+              <td><%= student.rollno %></td>
+              <td><%= student.course %></td>
+              <td><%= student.age %></td>
+              <td class="text-muted"><%= student.email %></td>
+              <td><%= student.city %></td>
+              <td>
+                <div class="d-flex gap-1">
+                  <a href="/students/view/<%= student._id %>" class="btn btn-sm btn-outline-primary">View</a>
+                  <a href="/students/edit/<%= student._id %>" class="btn btn-sm btn-warning auth-only">Edit</a>
+                  <button
+                    class="btn btn-sm btn-danger auth-only"
+                    data-delete-id="<%= student._id %>"
+                  >Delete</button>
+                </div>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<%- include("partials/layoutBottom") %>

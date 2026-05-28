@@ -1,0 +1,58 @@
+<%- include("partials/layoutTop") %>
+
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h1 class="h3 mb-0">Student Details</h1>
+          <div class="d-flex gap-2">
+            <a href="/students/edit/<%= student._id %>" class="btn btn-sm btn-warning auth-only">Edit</a>
+            <a href="/students" class="btn btn-sm btn-outline-secondary">Back</a>
+          </div>
+        </div>
+
+        <div class="row g-3 student-details">
+          <div class="col-md-6">
+            <div class="detail-box">
+              <span class="detail-label">Name</span>
+              <strong><%= student.name %></strong>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="detail-box">
+              <span class="detail-label">Roll Number</span>
+              <strong><%= student.rollno %></strong>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="detail-box">
+              <span class="detail-label">Course</span>
+              <strong><%= student.course %></strong>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="detail-box">
+              <span class="detail-label">Age</span>
+              <strong><%= student.age %></strong>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="detail-box">
+              <span class="detail-label">Email</span>
+              <strong><%= student.email %></strong>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="detail-box">
+              <span class="detail-label">City</span>
+              <strong><%= student.city %></strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include("partials/layoutBottom") %>

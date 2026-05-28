@@ -1,0 +1,26 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary rounded-3 mb-4 shadow-sm">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-semibold" href="/students">🎓 Student Portal</a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#mainNav"
+      aria-controls="mainNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="/students">All Students</a>
+        </li>
+      </ul>
+      <ul class="navbar-nav ms-auto align-items-center gap-2" id="nav-auth">
+        <%# populated by main.js based on localStorage %>
+      </ul>
+    </div>
+  </div>
+</nav>
